@@ -1,0 +1,9 @@
+# Dữ liệu, bộ test, trọng số và kết quả: không đưa vào repo (các file zip nằm ở Releases)
+*.zip
+*.tmp
+*.pt
+data/
+runs/
+predictions.txt
+__pycache__/
+.ipynb_checkpoints/
