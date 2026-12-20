@@ -52,7 +52,9 @@ python train.py --data data --out runs/swin_t
 python predict.py --data_dir data/test --weights runs/swin_t/model.pt --output predictions.txt
 ```
 
-Colab bị ngắt thì chạy lại **đúng lệnh train cũ**, chương trình học tiếp từ `last.pt`. Nên để `--out` trên Google Drive.
+Colab bị ngắt thì chạy lại notebook **từ ô đầu tiên**, giữ nguyên lệnh train; chương trình học tiếp từ `last.pt`. Vì vậy `--out` phải nằm trên Google Drive.
+
+Mỗi lần đổi cấu hình thì đổi thư mục `--out`. Giữ thư mục cũ thì chương trình không học lại, chỉ in điểm cũ.
 
 | File | Nội dung |
 |---|---|
@@ -64,7 +66,13 @@ Colab bị ngắt thì chạy lại **đúng lệnh train cũ**, chương trình
 
 Mô hình mẫu `swin_t` huấn luyện 10 epoch đạt Acc@0.5 public 44,86%. Kết quả mỗi lần huấn luyện có thể lệch một chút.
 
-## 4. Nộp bài
+## 4. Luật về mô hình
+1. Được dùng trọng số huấn luyện sẵn công khai, ví dụ ImageNet, BERT, CLIP.
+2. Không dùng mô hình đã học sẵn việc tìm vật thể theo câu mô tả, kể cả để tạo nhãn huấn luyện. Ví dụ không được dùng: Florence-2, Grounding DINO, MDETR, Kosmos-2, Qwen-VL và mọi mô hình công khai đã học RefCOCO, RefCOCO+ hay RefCOCOg.
+3. Không vẽ khung bằng tay, không tra cứu đáp án của bộ test dưới bất kỳ hình thức nào.
+4. Các đội đứng đầu bảng cuối phải gửi code huấn luyện, `predict.py` và trọng số để ban tổ chức chạy lại và kiểm tra.
+
+## 5. Nộp bài
 Nộp `predictions.txt` ở trang cuộc thi trên LMS (mục Benchmark). Không nộp code.
 
 - Đúng 3.782 dòng, mỗi mã câu trong bộ test xuất hiện đúng một lần.
